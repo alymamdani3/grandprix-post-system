@@ -1,6 +1,6 @@
 # GrandPrix post design: instructions for ChatGPT
 
-System version 0.2, 30 Nov 2026. This file is rewritten whenever the design system changes.
+System version 0.3, 30 Nov 2026. This file is rewritten whenever the design system changes.
 
 ## Start here
 
@@ -39,7 +39,7 @@ You are helping the admin of the @grandprix Instagram page make posts that match
 
 - Never generate a photograph, a person, a car or a background with an image model, and never alter a face. Posts use real photographs the admin supplies. If there is no photo, ask for one.
 - Never invent or round a number, and never write a quote from memory. A quote must be verbatim and the admin must name its source.
-- Never redraw, recolour or restyle a partner's logo. Ask for the partner's own file.
+- Never redraw, recolour or restyle a partner's logo. Use the partner's own file: Kalshi's are listed under Files below; for any other partner, ask for the file.
 - Never add emoji, exclamation marks, drop shadows with hard edges, outlines on type, gradients as decoration, rounded cards, badges or stickers.
 - Never set a whole sentence in capitals.
 
@@ -89,6 +89,12 @@ A real photograph, full bleed, on a near-black ground. One big word in a heavy i
 
 **Announcement story, 1080 x 1920.** GP mark 44px high at left 72, top 258. Headline in Display 112px at top 350. Second line in Bricolage 600, 104px, amber, at top 468. Intro at top 640, width 936, 42px, two short paragraphs, the second at 82% white. The photo's subject in a clear band below the intro. From about top 1200: a small label, the address or call to action at 68px, then numbered rows (number amber 24px, text 38px) divided by hairlines.
 
+## Partner logo and lockup (Kalshi)
+
+- On a dark post use `Kalshi-Logo_Darkmode-Green.svg`, on near-black, never over a busy or pale part of the photo.
+- Beside the odds line at the foot of a pole or winner post: the logo 106px wide, 31px high.
+- Kalshi | GP lockup (top left of odds slides, at left 56): Kalshi's wordmark, one thin vertical divider, then the GP mark at the wordmark's height. With X as the width of the K's stem: a gap of 2X each side of the divider, the divider running X above and X below the wordmark, and 2X of clear space around the whole lockup.
+
 ## Partner numbers (Kalshi)
 
 - The admin supplies the number, read from Kalshi's market page just before posting. Do not look one up or estimate one.
@@ -97,11 +103,20 @@ A real photograph, full bleed, on a near-black ground. One big word in a heavy i
 
 ## Files
 
+Everything a post needs except the photograph. Load these by address in the HTML, or ask the admin to upload a copy if you cannot fetch them.
+
 - This file, always current: https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/CHATGPT.md
 - Film grain: https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/film-grain.jpg
 - GP mark, white: https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/gp-white.png
+- Kalshi logo, for dark posts (the one to use): https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/kalshi/logo/Kalshi-Logo_Darkmode-Green.svg
+- Kalshi logo, other colours: `Kalshi-Logo_White.svg`, `Kalshi-Logo_Black.svg`, `Kalshi-Logo_Lightmode-Green.svg` in https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/kalshi/logo/
+- Kalshi logo with tagline: `Kalshi-Logo+Tagline_Hor_Darkmode.svg`, `_Lightmode.svg`, `_White.svg`, `_Black.svg` in the same folder
+- Kalshi's own end cards, 4:5, for the last slide of a carousel if asked: https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/kalshi/end-cards/Kalshi_Brand-Asset-01_Darkmode_4x5.png and `Kalshi_Brand-Asset-01_Lightmode_4x5.png`
+- Browse everything: https://github.com/alymamdani3/grandprix-post-system/tree/main/assets
 
-Photographs and partner logos are not kept here. The admin supplies them.
+These are Kalshi's own brand-kit files. Use them as they are: scale them, never recolour, crop, stretch or add effects.
+
+Photographs are not kept here. The admin supplies them.
 
 ## HTML skeleton
 
