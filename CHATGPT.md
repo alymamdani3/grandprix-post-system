@@ -1,6 +1,6 @@
 # GrandPrix post design: instructions for ChatGPT
 
-System version 0.5, 1 Dec 2026. This file is rewritten whenever the design system changes.
+System version 0.6, 2 Dec 2026. This file is rewritten whenever the design system changes.
 
 ## Start here
 
@@ -43,10 +43,14 @@ You are helping the admin of the @grandprix Instagram page make posts that match
 - Never redraw, recolour or restyle a partner's logo. Use the partner's own file: Kalshi's are listed under Files below; for any other partner, ask for the file.
 - Never add emoji, exclamation marks, drop shadows with hard edges, outlines on type, gradients as decoration, rounded cards, badges or stickers.
 - Never set a whole sentence in capitals.
+- Never set a title over two lines in two colours. A title is one line in one colour. (A quote's second sentence in amber is not a title and stays.)
+- Never let the photo die into a black band or a heavy dark shadow under the type.
+- Never build a block of facts out of rules and rows: no hairline with a small table of lines under it.
+- Never take the colour out of a photo or its background, and never turn a pale sky down to grey.
 
 ## The look in one paragraph
 
-A real photograph, full bleed, on a near-black ground. One big word in a heavy italic at the top, or one sentence in a clean grotesque at the foot. White type, one amber accent. A light film grain over the photo. The photo fades to black where the type sits. Everything lines up on one margin. Clean and refined, not loud.
+A real photograph, full bleed, on a near-black ground. One big word in a heavy italic at the top, or one sentence in a clean grotesque at the foot. White type, one amber accent. A light film grain over the photo. Type is layered into the photo: a big word behind the subject, or over the subject's lower body as it fades gently. Never a black band. Everything lines up on one margin. Clean and refined, not loud.
 
 ## Sizes
 
@@ -57,7 +61,7 @@ A real photograph, full bleed, on a near-black ground. One big word in a heavy i
 ## Colour
 
 - Ground `#0A0A0B`. Type `#FFFFFF`.
-- Accent amber `#FFB627`: the second sentence of a quote, the second line of a headline, list numbers. One accent per post.
+- Accent amber `#FFB627`: the second sentence of a quote, list numbers. One accent per post.
 - Secondary text: white at 70 to 82% opacity. Hairlines: 1px, white at 22%.
 - Kalshi green `#00DD94` only for Kalshi's logo and probability bars, on near-black.
 
@@ -72,7 +76,9 @@ A real photograph, full bleed, on a near-black ground. One big word in a heavy i
 ## Photograph treatment
 
 - Full bleed, square corners, no frame.
-- Dark wash under type: a vertical gradient of `rgba(10,10,11,x)`, about 0.5 at the top, 0.9 or solid at the foot, lighter across the subject.
+- The subject (the driver, the car) is sharp, bright, in full colour and large in the frame, and runs off the bottom edge. What is behind them is the same photograph, a little out of focus and a little darker. The admin's reference for this is a football "Breaking" post: one player, sharp, against a dark blurred crowd.
+- Under type keep any darkening light and local, so the photo is still visible through it to the bottom edge. No band, no solid foot.
+- Use the largest file there is: at least 3,840px on its long side. If the only file is smaller, say so and ask for a larger one.
 - Film grain over the whole frame: blend mode overlay, opacity 0.3. Not over white or pale areas.
 - Soft text shadow only where type crosses the photo: `0 1px 14px rgba(0,0,0,0.45)`.
 - Do not enlarge a photo more than about 1.5 times. Ask for a larger file instead.
@@ -82,13 +88,13 @@ A real photograph, full bleed, on a near-black ground. One big word in a heavy i
 
 **Pole or Winner, 1080 x 1350.** The word in Display at left 56, top 14 to 22. Driver photo below or behind it. Driver's name in Inter Tight 42px at right 56, just under the word. Foot row: race name ("Qatar GP") at left 56, top 1256, Inter Tight 42px. If there is a partner: at right 49, top 1264, "39% pre-session odds on" (22px, number bold) followed by the partner's logo, 31px high.
 
-**Quote, 1080 x 1350.** Photo fading to black at the foot. Top row: name at left, a small context label at right. Quote at left 56, bottom 56, width 968, Bricolage 600 at 90px, line-height 1.02: first sentence white, second amber. No quotation marks around the words; one large opening mark above the quote, amber, Display, 170px. No partner logo on a quote post.
+**Quote, 1080 x 1350.** Photo full bleed, visible to the bottom edge, a light fall-off behind the quote. Top row: name at left, a small context label at right. Quote at left 56, bottom 56, width 968, Bricolage 600 at 90px, line-height 1.02: first sentence white, second amber. No quotation marks around the words; one large opening mark above the quote, amber, Display, 170px. No partner logo on a quote post.
 
 **Odds slide, one driver, 1080 x 1350.** Partner lockup top left. Photo. Full name in Display 80px at left 56, top 980. Three markets in a row at left 56, 392 and 728: label in Display 40px at top 1077, number at 110px at top 1121, a thin bar filled to the number in the partner's colour. "Market Probability" centred at top 1272, 22px.
 
 **Head to head, 1080 x 1350.** Lockup top left. Two-line question in Display 102px at top 164. Two portraits side by side at full height. Under each: surname in Display 48px at top 1002, number at 150px at top 1052. One bar split in two. The two numbers add to 100.
 
-**Announcement story, 1080 x 1920.** GP mark 44px high at left 72, top 258. Headline in Display 112px at top 350. Second line in Bricolage 600, 104px, amber, at top 468. Intro at top 640, width 936, 42px, two short paragraphs, the second at 82% white. The photo's subject in a clear band below the intro. From about top 1200: a small label, the address or call to action at 68px, then numbered rows (number amber 24px, text 38px) divided by hairlines.
+**Announcement story, 1080 x 1920.** GP mark 44px high at left 72, top 258. Headline in Display 112px at top 350, one line, one colour. Intro below it, width 936, 42px, two short paragraphs, the second at 82% white. The photo's subject in a clear band below the intro. From about top 1200: a small label, the address or call to action at 68px, then numbered rows (number amber 24px, text 38px), spaced apart, with no rules between them.
 
 ## Partner logo and lockup (Kalshi)
 
@@ -165,6 +171,8 @@ For a story, change the artboard to 1080 x 1920, the margins to 72px, and keep e
 - There is one photograph and it is real. If it came from the library, you gave the credit line.
 - There is one Display line, and no sentence is in capitals.
 - There is one accent colour.
+- The title is one line in one colour. There is no black band under the type, no rule-and-rows block, and the photo's colour is untouched.
+- The photo is at least 3,840px on its long side, or you said it is not.
 - Every number and quote came from the admin, with a source.
 - Any partner logo is the partner's own file, unaltered.
 - The type is readable over the photo at phone size.
