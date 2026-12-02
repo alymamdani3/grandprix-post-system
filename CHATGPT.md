@@ -1,6 +1,6 @@
 # GrandPrix post design: instructions for ChatGPT
 
-System version 0.4, 30 Nov 2026. This file is rewritten whenever the design system changes.
+System version 0.5, 1 Dec 2026. This file is rewritten whenever the design system changes.
 
 ## Start here
 
@@ -111,7 +111,7 @@ A list of openly licensed F1 photographs (Wikimedia Commons: public domain, CC0,
 
 How to use it:
 
-1. When the admin has no photo, open `index.json`, find the subject, and open its `list`. Read each entry's `title` and `description` to find the moment. Prefer a recent `date`, and `orientation` "portrait" for a story.
+1. When the admin has no photo, open `index.json`, find the subject, and open its `list`. Read each entry's `title` and `description` to find the moment. Prefer a recent `date`, and `orientation` "portrait" for a story. In a driver's list, the entries with `filed_under_driver` true come first: Wikimedia Commons files those under that driver or their car. Offer those. The rest only mention the driver and may show someone else; offer one only if nothing else fits, and say so.
 2. Offer up to three choices: show each one's `thumb`, with its date, size and licence. Let the admin pick. Do not pick silently.
 3. Load the full image from `file`. Do not enlarge it past about 1.5 times.
 4. Give the admin the entry's `credit` line and tell them it must go in the caption. If `share_alike` is true, say so: the licence asks that edited versions carry the same licence.

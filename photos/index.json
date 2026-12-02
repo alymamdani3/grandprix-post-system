@@ -1,144 +1,181 @@
 {
- "about": "Openly licensed F1 photographs on Wikimedia Commons, by subject. Open a subject's list to see its photos. Always give the credit line; check the photo's page before posting.",
+ "about": "Openly licensed F1 photographs on Wikimedia Commons, by subject. Open a subject's list to see its photos. In a driver's list, the photos filed under that driver's own category on Commons come first and carry filed_under_driver: true; the rest only mention the driver and may show someone else. Always give the credit line; check the photo's page before posting.",
  "built": "2026-11-30",
- "total": 2026,
+ "total": 3496,
  "subjects": [
   {
    "subject": "Alexander Albon",
    "kind": "driver",
-   "count": 39,
+   "count": 102,
+   "filed_under_driver": 101,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/alexander-albon.json"
+  },
+  {
+   "subject": "Arvid Lindblad",
+   "kind": "driver",
+   "count": 75,
+   "filed_under_driver": 75,
+   "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/arvid-lindblad.json"
   },
   {
    "subject": "Carlos Sainz",
    "kind": "driver",
-   "count": 32,
+   "count": 136,
+   "filed_under_driver": 135,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/carlos-sainz.json"
   },
   {
    "subject": "Charles Leclerc",
    "kind": "driver",
-   "count": 52,
+   "count": 158,
+   "filed_under_driver": 153,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/charles-leclerc.json"
   },
   {
    "subject": "Daniel Ricciardo",
    "kind": "driver",
-   "count": 33,
+   "count": 47,
+   "filed_under_driver": 44,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/daniel-ricciardo.json"
   },
   {
    "subject": "Esteban Ocon",
    "kind": "driver",
-   "count": 31,
+   "count": 126,
+   "filed_under_driver": 124,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/esteban-ocon.json"
   },
   {
    "subject": "Fernando Alonso",
    "kind": "driver",
-   "count": 53,
+   "count": 175,
+   "filed_under_driver": 164,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/fernando-alonso.json"
   },
   {
    "subject": "Franco Colapinto",
    "kind": "driver",
-   "count": 25,
+   "count": 156,
+   "filed_under_driver": 151,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/franco-colapinto.json"
   },
   {
    "subject": "Gabriel Bortoleto",
    "kind": "driver",
-   "count": 38,
+   "count": 51,
+   "filed_under_driver": 42,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/gabriel-bortoleto.json"
   },
   {
    "subject": "George Russell",
    "kind": "driver",
-   "count": 60,
+   "count": 148,
+   "filed_under_driver": 147,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/george-russell.json"
   },
   {
    "subject": "Isack Hadjar",
    "kind": "driver",
-   "count": 42,
+   "count": 60,
+   "filed_under_driver": 60,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/isack-hadjar.json"
   },
   {
    "subject": "Kimi Antonelli",
    "kind": "driver",
-   "count": 53,
+   "count": 134,
+   "filed_under_driver": 133,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/kimi-antonelli.json"
   },
   {
    "subject": "Lance Stroll",
    "kind": "driver",
-   "count": 4,
+   "count": 87,
+   "filed_under_driver": 87,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/lance-stroll.json"
   },
   {
    "subject": "Lando Norris",
    "kind": "driver",
-   "count": 60,
+   "count": 177,
+   "filed_under_driver": 175,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/lando-norris.json"
   },
   {
    "subject": "Lewis Hamilton",
    "kind": "driver",
-   "count": 34,
+   "count": 190,
+   "filed_under_driver": 171,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/lewis-hamilton.json"
   },
   {
    "subject": "Liam Lawson",
    "kind": "driver",
-   "count": 48,
+   "count": 67,
+   "filed_under_driver": 67,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/liam-lawson.json"
   },
   {
    "subject": "Max Verstappen",
    "kind": "driver",
-   "count": 56,
+   "count": 178,
+   "filed_under_driver": 174,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/max-verstappen.json"
   },
   {
    "subject": "Nico Hülkenberg",
    "kind": "driver",
-   "count": 49,
+   "count": 148,
+   "filed_under_driver": 147,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/nico-hulkenberg.json"
   },
   {
    "subject": "Oliver Bearman",
    "kind": "driver",
-   "count": 3,
+   "count": 54,
+   "filed_under_driver": 52,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/oliver-bearman.json"
   },
   {
    "subject": "Oscar Piastri",
    "kind": "driver",
-   "count": 45,
+   "count": 105,
+   "filed_under_driver": 99,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/oscar-piastri.json"
   },
   {
    "subject": "Pierre Gasly",
    "kind": "driver",
-   "count": 38,
+   "count": 131,
+   "filed_under_driver": 126,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/pierre-gasly.json"
+  },
+  {
+   "subject": "Sebastian Vettel",
+   "kind": "driver",
+   "count": 42,
+   "filed_under_driver": 11,
+   "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/sebastian-vettel.json"
   },
   {
    "subject": "Sergio Pérez",
    "kind": "driver",
-   "count": 27,
+   "count": 146,
+   "filed_under_driver": 140,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/sergio-perez.json"
   },
   {
    "subject": "Valtteri Bottas",
    "kind": "driver",
-   "count": 46,
+   "count": 151,
+   "filed_under_driver": 150,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/valtteri-bottas.json"
   },
   {
    "subject": "Yuki Tsunoda",
    "kind": "driver",
-   "count": 41,
+   "count": 50,
+   "filed_under_driver": 46,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/yuki-tsunoda.json"
   },
   {
@@ -190,22 +227,10 @@
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/mercedes.json"
   },
   {
-   "subject": "Miami GP",
-   "kind": "team",
-   "count": 1,
-   "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/miami-gp.json"
-  },
-  {
    "subject": "Red Bull Racing",
    "kind": "team",
    "count": 97,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/red-bull-racing.json"
-  },
-  {
-   "subject": "Spanish GP",
-   "kind": "team",
-   "count": 1,
-   "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/spanish-gp.json"
   },
   {
    "subject": "Williams",
@@ -274,10 +299,22 @@
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/las-vegas-gp.json"
   },
   {
+   "subject": "Miami GP",
+   "kind": "race",
+   "count": 1,
+   "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/miami-gp.json"
+  },
+  {
    "subject": "Singapore GP",
    "kind": "race",
    "count": 21,
    "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/singapore-gp.json"
+  },
+  {
+   "subject": "Spanish GP",
+   "kind": "race",
+   "count": 1,
+   "list": "https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/photos/by-subject/spanish-gp.json"
   },
   {
    "subject": "United States GP",
