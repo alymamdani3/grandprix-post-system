@@ -1,6 +1,6 @@
 # GrandPrix post design: instructions for ChatGPT
 
-System version 0.9, 4 Dec 2026. This file is rewritten whenever the design system changes.
+System version 1.0, 4 Dec 2026. This file is rewritten whenever the design system changes.
 
 ## Start here
 
@@ -15,7 +15,7 @@ If this file has just been uploaded or pasted into the chat, with or without a m
    > 1. Pole
    > 2. Winner
    > 3. Quote
-   > 4. Odds slide or head to head
+   > 4. Odds slides (one driver, a group of drivers, or head to head)
    > 5. Story announcement
    > 6. Results carousel (drivers and how they finished)
    > 7. Session results (top 10 from practice, qualifying or the race)
@@ -47,7 +47,9 @@ Each template belongs to one post type. Never use a layout for a type it was not
 | Session results: practice, qualifying or race classification (top 10) | Session results, top 10 (tag bars), `tools/results_post.py` | Approved 4 Dec 2026 (Abu Dhabi FP1). Use it only for classifications. |
 | Pole, Winner | Pole or Winner recipe below | From earlier versions, not re-approved since v0.8. |
 | Quote | Quote recipe below | From earlier versions, not re-approved since v0.8. |
-| Odds slide, head to head | Odds slide / Head to head recipes below | From earlier versions, not re-approved since v0.8. |
+| Odds slide, one driver | Odds slide, one driver, below | Updated 4 Dec 2026 (Abu Dhabi preview): type block at the top. |
+| Odds slide, two or three drivers together | Group odds slide, stacked bands, below | Approved 4 Dec 2026 (Abu Dhabi preview). |
+| Head to head (two drivers, one market adding to 100) | Head to head recipe below | From earlier versions, not re-approved since v0.8. |
 | Announcement story | Announcement story recipe below | From earlier versions, not re-approved since v0.8. |
 | Results carousel (one driver's or one race's history) | Results carousel recipe below | From earlier versions, not re-approved since v0.8. |
 | Driver feature, stat, news, preview, any other carousel or new type | None | No template yet. |
@@ -73,7 +75,7 @@ When a post does not fit a row, treat it as a new type, not as the nearest templ
 - Never push the photo down to leave near-black ground above or below it. The photo runs to every edge.
 - Never build a block of facts out of rules and rows: no hairline with a small table of lines under it.
 - Never take the colour out of a photo or its background, never turn a pale sky down to grey, and never swap a background for a flat colour.
-- Never lay a person cut from one photo over a different photo. One photograph per slide.
+- Never lay a person cut from one photo over a different photo. One photograph per slide. The one exception is the stacked-bands group slide, where each driver's head breaks into the band above.
 - Never show only a car on a slide about a driver when a photo of the driver exists.
 - Never give one slide of a set a fact the others do not carry (another year's result, say). Every slide has the same kinds of facts in the same order.
 - Never print a photo credit you are not sure of.
@@ -126,7 +128,15 @@ A real photograph, full bleed to every edge. One big word in a heavy italic at t
 
 **Quote, 1080 x 1350.** Photo full bleed, visible to the bottom edge, with a calm area behind the quote and no fall-off. Top row: name at left, a small context label at right. Quote at left 56, bottom 56, width 968, Bricolage 600 at 90px, line-height 1.02: first sentence white, second amber. No quotation marks around the words; one large opening mark above the quote, amber, Display, 170px. No partner logo on a quote post.
 
-**Odds slide, one driver, 1080 x 1350.** Partner lockup top left. Photo. Full name in Display 80px at left 56, top 980. Three markets in a row at left 56, 392 and 728: label in Display 40px at top 1077, number at 110px at top 1121, a thin bar filled to the number in the partner's colour. "Market Probability" centred at top 1272, 22px.
+**Odds slide, one driver, 1080 x 1350.** Updated 4 Dec 2026 (Abu Dhabi preview). Partner lockup top left (top 60). The type block sits in the top third, over the photo's own calm, softened background: full name in Display 76px at left 56, top 150; two markets at left 56 and 568 (or three at 56, 392, 728): label in Display 40px at top 250, number at 110px at top 296, a thin bar filled to the number in the partner's colour at top 410 (456 wide for two, 296 for three); "Market Probability" centred at top 444, 22px. The driver below, the top of his head at y 505, running off the bottom edge. Choose a photo with calm background above the head; if there is none, pick another photo (never darken). The older version with the type at the foot needed a dark gradient and is retired.
+
+**Group odds slide, stacked bands, 1080 x 1350.** Two or three drivers on one slide (approved 4 Dec 2026, Abu Dhabi preview: "having heads cross layers is cool"). Each driver is a horizontal band of his own photo, and his head breaks up into the band above.
+- Kalshi | GP lockup top left (top 60). The group's title in Display 76px at left 56, top 150 ("The Challengers", "Ferrari"), one line.
+- Bands top to bottom in order of win price. Three drivers: y 0 to 600, 600 to 975, 975 to 1350. Two drivers: 0 to 690, 690 to 1350. The first band also holds the title; its driver's head sits just below the title (about y 280).
+- Each band is that driver's own photograph, treated as usual and cropped to the band. His cut-out from the same photo is laid over it from the band's foot up past its top edge by 100 to 130px, so his cap and face cross into the band above. Order: all bands, then a 4px line in `#0A0A0B` at each band edge, then the cut-outs in order, then grain, then type.
+- Drivers alternate sides, each on the side he already stands in his photo. Never stretch or shift a photo to force a side; pick another photo. His type sits on the other side, high in the band, clear of the head coming up from below: surname in Display 40px, the win price at 130px, a bar 380px wide filled to the number in Kalshi green, then "to win · Pole 24%" in Inter Tight 26px. Text at left 56 or left 644.
+- Choose photos with the same kind of background where you can (one press-conference backdrop for all three made the bands read as one picture).
+- Check the crossing edges at 2x on the band they cross into: caps, hair, ears.
 
 **Head to head, 1080 x 1350.** Lockup top left. Two-line question in Display 102px at top 164. Two portraits side by side at full height. Under each: surname in Display 48px at top 1002, number at 150px at top 1052. One bar split in two. The two numbers add to 100.
 
@@ -239,7 +249,7 @@ For a story, change the artboard to 1080 x 1920, the margins to 72px, and keep e
 ## Checklist before handing back
 
 - The size is exact, and nothing sits inside the margins or the story's clear zones.
-- There is one photograph and it is real. If it came from the library, you gave the credit line.
+- There is one photograph per slide (one per band on a stacked slide) and it is real. If it came from the library, you gave the credit line.
 - There is one Display line, and no sentence is in capitals.
 - There is one accent colour.
 - The title is one line in one colour. There is no black band, no shadow, no gradient and no darkening anywhere, no rule-and-rows block, and the photo's colour and brightness are untouched.
