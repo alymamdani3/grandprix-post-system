@@ -8,7 +8,7 @@
     "note": "Admin-supplied Yas Marina shot of Verstappen's RB22, 2576x1450. Not kept in this public repo. Credit unknown, so none printed. Mask made with rembg (isnet-general-use); kept with the photo, not here.",
     "height": 1649,
     "crop_x": 1472,
-    "crop_y": 0,
+    "crop_y": 15,
     "credit": "",
     "mask": "photo_mask.png"
   },
