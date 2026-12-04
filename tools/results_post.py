@@ -127,7 +127,8 @@ def render(cfg, kalshi, out):
     word = cfg['word']
     fw = fit_display(d, word, W - 2 * M, cfg.get('word_size', 330))
     base_photo = img.copy()
-    tracked(d, M, 18, word, fw, WHITE, -0.02, 'la')
+    wt = cfg.get('word_top', 18)
+    tracked(d, M, wt, word, fw, WHITE, -0.02, 'la')
     if ph.get('mask'):
         # Word behind the car: lay the car (cut out of the same grained photo) back over the word.
         m = Image.open(os.path.join(os.path.dirname(cfg['_path']), ph['mask'])).convert('L')
@@ -138,7 +139,7 @@ def render(cfg, kalshi, out):
         img.paste(base_photo, (0, 0), m)
         d = ImageDraw.Draw(img)
     fl = ImageFont.truetype(LABEL, 42)
-    word_base = d.textbbox((M, 18), word, font=fw, anchor='la')[3]
+    word_base = d.textbbox((M, wt), word, font=fw, anchor='la')[3]
     # "Top 10" sits to the right of the word, on the right margin, on the word's baseline
     tracked(d, W - M, word_base, cfg.get('label', 'Top 10'), fl, WHITE, -0.03, 'rs')
     rows_block(img, cfg['rows'], TAGS[cfg.get('tags', 'white')])
