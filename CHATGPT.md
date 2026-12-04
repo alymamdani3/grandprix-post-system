@@ -112,7 +112,7 @@ A real photograph, full bleed to every edge. One big word in a heavy italic at t
 **Session results, top 10, 1080 x 1350.** Approved 4 Dec 2026 (Abu Dhabi FP1). Rendered by `tools/results_post.py` from a JSON file in `posts/`.
 - Photo full bleed, scaled and cropped so the car sits in open track between the big word and the list, with about 30px of clear track above the first row. Pick a photo whose lower third is plain track (no kerbs, no white lines): the list must read with no help.
 - The session in Display ("FP1", "Q", "RACE") at left 56, top 18, sized up to 330px.
-- "Top 10" in Inter Tight 42px at left 56, 14px under the word.
+- "Top 10" in Inter Tight 42px to the right of the word: right-aligned on the 56px margin, its baseline on the word's baseline.
 - Ten rows in two columns of five, column width 456, 56 apart, first row top 1017, row pitch 43. Each row is a tag bar: a white bar 35px high, square corners, the full column width; an amber tile 40px wide at its left with the position in Inter Tight 700, 26px, near-black; the surname in Inter Tight 700, 30px, near-black, 14px after the tile; the time or gap right-aligned 12px inside the bar's right end. The leader shows the lap time, the rest the gap ("+0.254").
 - Other colourways the admin has seen: amber bars with black tiles, light grey bars with amber tiles, white bars with black tiles. White bars with amber tiles is the one chosen.
 - Foot: race name at left 56, top 1256, Inter Tight 42px. With Kalshi: the Kalshi line at the foot right.

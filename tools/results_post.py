@@ -128,8 +128,9 @@ def render(cfg, kalshi, out):
     fw = fit_display(d, word, W - 2 * M, 330)
     tracked(d, M, 18, word, fw, WHITE, -0.02, 'la')
     fl = ImageFont.truetype(LABEL, 42)
-    ny = d.textbbox((M, 18), word, font=fw, anchor='la')[3] + 14
-    tracked(d, M, ny, cfg.get('label', 'Top 10'), fl, WHITE, -0.03, 'la')
+    word_base = d.textbbox((M, 18), word, font=fw, anchor='la')[3]
+    # "Top 10" sits to the right of the word, on the right margin, on the word's baseline
+    tracked(d, W - M, word_base, cfg.get('label', 'Top 10'), fl, WHITE, -0.03, 'rs')
     rows_block(img, cfg['rows'], TAGS[cfg.get('tags', 'white')])
     d = ImageDraw.Draw(img)
     tracked(d, M, 1256, cfg['race'], fl, WHITE, -0.03, 'la')
