@@ -8,7 +8,7 @@
     "note": "Admin-supplied Yas Marina shot of Verstappen's RB22, 2576x1450. Not kept in this public repo. Credit unknown, so none printed. Mask made with rembg (isnet-general-use); kept with the photo, not here.",
     "height": 1649,
     "crop_x": 1472,
-    "crop_y": 15,
+    "crop_y": 55,
     "credit": "",
     "mask": "photo_mask.png"
   },
@@ -72,5 +72,6 @@
     "rest": "to win on",
     "read_at": "2026-12-04 11:5x UTC, kalshi.com/events/KXF1RACE-ABUD26"
   },
-  "word_top": 90
+  "word_top": -10,
+  "word_size": 345
 }
