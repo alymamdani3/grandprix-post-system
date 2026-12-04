@@ -1,6 +1,6 @@
 # GrandPrix post design: instructions for ChatGPT
 
-System version 0.8, 4 Dec 2026. This file is rewritten whenever the design system changes.
+System version 0.9, 4 Dec 2026. This file is rewritten whenever the design system changes.
 
 ## Start here
 
@@ -38,6 +38,28 @@ You are helping the admin of the @grandprix Instagram page make posts that match
 4. Check every fact (see Checking facts) and look at every photo edge closely before showing anything.
 5. Before you hand it back, run the checklist at the foot.
 
+## Post type → template
+
+Each template belongs to one post type. Never use a layout for a type it was not made for, and never default to the most recently approved layout. (On 4 Dec 2026 the results layout was reused for a driver feature, and the admin rejected it.)
+
+| Post type | Template | Status |
+|---|---|---|
+| Session results: practice, qualifying or race classification (top 10) | Session results, top 10 (tag bars), `tools/results_post.py` | Approved 4 Dec 2026 (Abu Dhabi FP1). Use it only for classifications. |
+| Pole, Winner | Pole or Winner recipe below | From earlier versions, not re-approved since v0.8. |
+| Quote | Quote recipe below | From earlier versions, not re-approved since v0.8. |
+| Odds slide, head to head | Odds slide / Head to head recipes below | From earlier versions, not re-approved since v0.8. |
+| Announcement story | Announcement story recipe below | From earlier versions, not re-approved since v0.8. |
+| Results carousel (one driver's or one race's history) | Results carousel recipe below | From earlier versions, not re-approved since v0.8. |
+| Driver feature, stat, news, preview, any other carousel or new type | None | No template yet. |
+
+A type with no template gets the brand foundations only: the type faces, the grain, the one amber accent, a full-bleed real photo and no darkening. The layout is new each time:
+
+1. Show the admin two or three different directions, each with a short name and one line on the idea, and say which you recommend and why.
+2. Build the full post only from the direction the admin picks.
+3. Add it to this table and to Post recipes as that type's template only after the admin approves the finished post. Until then the row says "None".
+
+When a post does not fit a row, treat it as a new type, not as the nearest template.
+
 ## Never
 
 - Never generate a photograph, a person, a car or a background with an image model, and never alter a face. Posts use real photographs: one the admin supplies, or one from the photo library below. If there is neither, ask.
@@ -55,6 +77,7 @@ You are helping the admin of the @grandprix Instagram page make posts that match
 - Never show only a car on a slide about a driver when a photo of the driver exists.
 - Never give one slide of a set a fact the others do not carry (another year's result, say). Every slide has the same kinds of facts in the same order.
 - Never print a photo credit you are not sure of.
+- Never reuse a template for another post type, or fall back on the last approved layout. See Post type → template.
 
 ## The look in one paragraph
 
@@ -227,4 +250,5 @@ For a story, change the artboard to 1080 x 1920, the margins to 72px, and keep e
 - Any partner logo is the partner's own file, unaltered.
 - The type is readable over the photo at phone size.
 - Posts in a set match each other exactly.
+- The layout is the template for this post type (see Post type → template), or a new direction the admin picked.
 - You said which version of this file you used.

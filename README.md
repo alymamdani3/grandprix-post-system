@@ -12,4 +12,4 @@ To use it, tell ChatGPT (in a project's or a custom GPT's instructions):
 
 `assets/` holds the film grain and the GP mark in white. Photographs and partner logos are not kept here.
 
-`tools/results_post.py` renders a session results post (top 10, normal and Kalshi) from a JSON file in `posts/`, with the fonts in `assets/fonts/`. It prints a check that the photo was not darkened. Photos stay out of this repo.
+`tools/results_post.py` renders a session results post (top 10, normal and Kalshi) from a JSON file in `posts/`, with the fonts in `assets/fonts/`. It prints a check that the photo was not darkened. Photos stay out of this repo. Use it for results (practice, qualifying, race classifications) only; other post types follow "Post type → template" in CHATGPT.md.
