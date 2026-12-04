@@ -1,6 +1,6 @@
 # GrandPrix post design: instructions for ChatGPT
 
-System version 1.0, 4 Dec 2026. This file is rewritten whenever the design system changes.
+System version 1.1, 4 Dec 2026. This file is rewritten whenever the design system changes.
 
 ## Start here
 
@@ -47,7 +47,8 @@ Each template belongs to one post type. Never use a layout for a type it was not
 | Session results: practice, qualifying or race classification (top 10) | Session results, top 10 (tag bars), `tools/results_post.py` | Approved 4 Dec 2026 (Abu Dhabi FP1). Use it only for classifications. |
 | Pole, Winner | Pole or Winner recipe below | From earlier versions, not re-approved since v0.8. |
 | Quote | Quote recipe below | From earlier versions, not re-approved since v0.8. |
-| Odds slide, one driver | Odds slide, one driver, below | Updated 4 Dec 2026 (Abu Dhabi preview): type block at the top. |
+| Odds slide, one driver (the favourite) | Odds slide, the favourite, below | Approved 4 Dec 2026 (Abu Dhabi preview). |
+| Odds slide, one driver (other) | Odds slide, one driver, below | Updated 4 Dec 2026: type block at the top. Not re-approved since the v1.1 figures; use the favourite slide's type. |
 | Odds slide, two or three drivers together | Group odds slide, stacked bands, below | Approved 4 Dec 2026 (Abu Dhabi preview). |
 | Head to head (two drivers, one market adding to 100) | Head to head recipe below | From earlier versions, not re-approved since v0.8. |
 | Announcement story | Announcement story recipe below | From earlier versions, not re-approved since v0.8. |
@@ -97,7 +98,7 @@ A real photograph, full bleed to every edge. One big word in a heavy italic at t
 - Accent amber `#FFB627`: the second sentence of a quote, list numbers, an unknown result ("P?"), a class result beside the year. One accent per post.
 - Red `#FF4B3A`: only a one-line note that changes how a result reads (a failure, a penalty), and only when the admin asks for one.
 - Secondary text: white at 70 to 82% opacity. Hairlines: 1px, white at 22%.
-- Kalshi green `#00DD94` only for probability bars. The Kalshi logo itself is white (or grey), not green.
+- Kalshi green `#00DD94` for probability bars. On a group slide about one team or a group of rivals the bar may take a team colour the admin asks for (Abu Dhabi: orange `#FF8A00` for The Challengers, the system red `#FF4B3A` for Ferrari). The Kalshi logo itself is white (or grey), not green.
 
 ## Type (all on Google Fonts)
 
@@ -130,11 +131,13 @@ A real photograph, full bleed to every edge. One big word in a heavy italic at t
 
 **Odds slide, one driver, 1080 x 1350.** Updated 4 Dec 2026 (Abu Dhabi preview). Partner lockup top left (top 60). The type block sits in the top third, over the photo's own calm, softened background: full name in Display 76px at left 56, top 150; two markets at left 56 and 568 (or three at 56, 392, 728): label in Display 40px at top 250, number at 110px at top 296, a thin bar filled to the number in the partner's colour at top 410 (456 wide for two, 296 for three); "Market Probability" centred at top 444, 22px. The driver below, the top of his head at y 505, running off the bottom edge. Choose a photo with calm background above the head; if there is none, pick another photo (never darken). The older version with the type at the foot needed a dark gradient and is retired.
 
+**Odds slide, the favourite, 1080 x 1350.** Approved 4 Dec 2026 (Abu Dhabi preview, "The Favourite"). One driver, one photo, full bleed. Title in Display 70px at left 56, top 56. Surname in Display 40px at top 152. The win price huge behind the driver: Bricolage Grotesque 700 at 350px from about top 204, the driver's cut-out laid back over it so his hair crosses only the foot of the figures. Under the figures, at left 56: the bar (330 wide, 6px, Kalshi green) and the line "to win" / "Pole 36%" as on the group slide. Kalshi | GP in the calmer bottom corner; if both bottom corners sit on sponsor logos, the top right beside the title.
+
 **Group odds slide, stacked bands, 1080 x 1350.** Two or three drivers on one slide (approved 4 Dec 2026, Abu Dhabi preview: "having heads cross layers is cool"). Each driver is a horizontal band of his own photo, and his head breaks up into the band above.
-- Kalshi | GP lockup top left (top 60). The group's title in Display 76px at left 56, top 150 ("The Challengers", "Ferrari"), one line.
+- The group's title in Display 70px at left 56, top 56, one line ("The Challengers", "And Then Ferrari.."). Kalshi | GP (102px wordmark) in the calmer bottom corner, right 56 or left 56, bottom 56; no "Market Probability" label.
 - Bands top to bottom in order of win price. Three drivers: y 0 to 600, 600 to 975, 975 to 1350. Two drivers: 0 to 690, 690 to 1350. The first band also holds the title; its driver's head sits just below the title (about y 280).
 - Each band is that driver's own photograph, treated as usual and cropped to the band. His cut-out from the same photo is laid over it from the band's foot up past its top edge by 100 to 130px, so his cap and face cross into the band above. Order: all bands, then a 4px line in `#0A0A0B` at each band edge, then the cut-outs in order, then grain, then type.
-- Drivers alternate sides, each on the side he already stands in his photo. Never stretch or shift a photo to force a side; pick another photo. His type sits on the other side, high in the band, clear of the head coming up from below: surname in Display 40px, the win price at 130px, a bar 380px wide filled to the number in Kalshi green, then "to win · Pole 24%" in Inter Tight 26px. Text at left 56 or left 644.
+- Drivers alternate sides, each on the side he already stands in his photo. Never stretch or shift a photo to force a side; pick another photo. His type sits on the other side, high in the band, clear of the head coming up from below: the surname in Display 40px; under it the win price in Bricolage Grotesque 700 (`font-variation-settings: 'opsz' 96`, letter-spacing -0.045em) at 140px, its % at half size on the baseline with a 0.1em gap; a bar 6px high (track white at 22%), 380px wide, filled to the win price; under the bar one line in Inter Tight 22px, white at 78%: "to win" at the left, "Pole 24%" at the bar's right end with the figure in 700 white. Aly's picks, 4 Dec 2026: figure style C of three shown ("Style C"); the pole as a second big figure was rejected ("Don't like the pole, adjust"); no "Market Probability" label ("remove market probablitly"). A block on the left sits at left 56; a block on the right is anchored to the right margin (right 56).
 - Choose photos with the same kind of background where you can (one press-conference backdrop for all three made the bands read as one picture).
 - Check the crossing edges at 2x on the band they cross into: caps, hair, ears.
 
@@ -177,12 +180,12 @@ Results and records are checked before anything is shown.
 
 - Use `Kalshi-Logo_White.svg` (white, or grey if white is too strong), over a calm part of the photo. Not the green logo (admin, 4 Dec 2026).
 - The Kalshi line at the foot right of a pole, winner or results post: "Verstappen 34% to win on" then the logo, 106px wide, 31px high. Inter Tight 26px, weight 500, only the number in 700. The text's baseline sits on the logo's baseline, which sits on the race name's baseline at the left. The logo's right edge is on the 56px margin. The gap before the logo is 1.4 word spaces.
-- Kalshi | GP lockup (top left of odds slides, at left 56): Kalshi's wordmark, one thin vertical divider, then the GP mark at the wordmark's height. With X as the width of the K's stem: a gap of 2X each side of the divider, the divider running X above and X below the wordmark, and 2X of clear space around the whole lockup.
+- Kalshi | GP lockup (in a bottom corner of odds slides since v1.1, on calm ground): Kalshi's wordmark, one thin vertical divider, then the GP mark at the wordmark's height. With X as the width of the K's stem: a gap of 2X each side of the divider, the divider running X above and X below the wordmark, and 2X of clear space around the whole lockup.
 
 ## Partner numbers (Kalshi)
 
 - The admin supplies the number, read from Kalshi's market page just before posting. Do not look one up or estimate one.
-- Wording: "Market Probability" under bars; "Driver x% to win on" beside the logo (the admin's wording since 4 Dec 2026; it replaces "x% pre-race odds on"). Not "Chance".
+- Wording: under the bars "to win" and "Pole x%" (no "Market Probability" label since v1.1); "Driver x% to win on" beside the logo (the admin's wording since 4 Dec 2026; it replaces "x% pre-race odds on"). Not "Chance".
 - Kalshi wording stays on the image. Captions carry no Kalshi copy unless the admin asks.
 - Two sides of one market add to 100. A bar's width is its number.
 
