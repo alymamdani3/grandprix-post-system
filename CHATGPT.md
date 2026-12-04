@@ -1,6 +1,6 @@
 # GrandPrix post design: instructions for ChatGPT
 
-System version 0.7, 3 Dec 2026. This file is rewritten whenever the design system changes.
+System version 0.8, 4 Dec 2026. This file is rewritten whenever the design system changes.
 
 ## Start here
 
@@ -18,7 +18,8 @@ If this file has just been uploaded or pasted into the chat, with or without a m
    > 4. Odds slide or head to head
    > 5. Story announcement
    > 6. Results carousel (drivers and how they finished)
-   > 7. Something else
+   > 7. Session results (top 10 from practice, qualifying or the race)
+   > 8. Something else
    >
    > Send me the type, the exact words, and the photo.
 
@@ -43,10 +44,11 @@ You are helping the admin of the @grandprix Instagram page make posts that match
 - Never take a photograph from Getty, a news site, Reddit, X, Instagram or a team's website. Those are copyrighted.
 - Never invent or round a number, and never write a quote from memory. A quote must be verbatim and the admin must name its source.
 - Never redraw, recolour or restyle a partner's logo. Use the partner's own file: Kalshi's are listed under Files below; for any other partner, ask for the file.
-- Never add emoji, exclamation marks, drop shadows with hard edges, outlines on type, gradients as decoration, rounded cards, badges or stickers.
+- Never add emoji, exclamation marks, drop shadows of any kind, outlines on type, gradients as decoration, rounded cards, badges or stickers.
 - Never set a whole sentence in capitals.
 - Never set a title over two lines in two colours. A title is one line in one colour. (A quote's second sentence in amber is not a title and stays.)
-- Never let the photo die into a black band or a heavy dark shadow under the type.
+- Never darken any part of the photo to make type readable: no text shadow, gradient, fall-off, fade into the ground, vignette, scrim, blur or toning-down. The admin has rejected every one of these. If type does not read, change the crop, move the type, or pick another photo. The photo's brightness in the post must match the source.
+- Never push the photo down to leave near-black ground above or below it. The photo runs to every edge.
 - Never build a block of facts out of rules and rows: no hairline with a small table of lines under it.
 - Never take the colour out of a photo or its background, never turn a pale sky down to grey, and never swap a background for a flat colour.
 - Never lay a person cut from one photo over a different photo. One photograph per slide.
@@ -56,7 +58,7 @@ You are helping the admin of the @grandprix Instagram page make posts that match
 
 ## The look in one paragraph
 
-A real photograph, full bleed, on a near-black ground. One big word in a heavy italic at the top, or one sentence in a clean grotesque at the foot. White type, one amber accent. A light film grain over the photo. Type is layered into the photo: a big word behind the subject, or over the subject's lower body as it fades gently. Never a black band. Everything lines up on one margin. Clean and refined, not loud.
+A real photograph, full bleed to every edge. One big word in a heavy italic at the top, or one sentence in a clean grotesque at the foot. White type, one amber accent. A fine, dense film grain over the photo, like THE BEEF opening slide (Qatar preview, 27 Nov 2026). Type sits on calm, plain parts of the photo: open track, sky, a dark wall. Never a black band, never a shadow. Everything lines up on one margin. Clean and refined, not loud.
 
 ## Sizes
 
@@ -70,7 +72,7 @@ A real photograph, full bleed, on a near-black ground. One big word in a heavy i
 - Accent amber `#FFB627`: the second sentence of a quote, list numbers, an unknown result ("P?"), a class result beside the year. One accent per post.
 - Red `#FF4B3A`: only a one-line note that changes how a result reads (a failure, a penalty), and only when the admin asks for one.
 - Secondary text: white at 70 to 82% opacity. Hairlines: 1px, white at 22%.
-- Kalshi green `#00DD94` only for Kalshi's logo and probability bars, on near-black.
+- Kalshi green `#00DD94` only for probability bars. The Kalshi logo itself is white (or grey), not green.
 
 ## Type (all on Google Fonts)
 
@@ -83,29 +85,38 @@ A real photograph, full bleed, on a near-black ground. One big word in a heavy i
 ## Photograph treatment
 
 - Full bleed, square corners, no frame.
-- The subject (the driver) is sharp, bright, in full colour and large in the frame, and runs off the bottom edge. What is behind them is the same photograph, a little out of focus and a little darker in brightness only, its colour kept or slightly richer. The admin's reference for this is a football "Breaking" post: one player, sharp, against a dark blurred crowd.
-- This is done the same way on every photo, in this order: cut the driver out with a clean, hair-level edge; blur the photo's own background with the driver left out of the blur, so no halo forms; darken it a little; put the driver back over it; add film grain over everything.
-- Behind a big word, a pale background (a white sky) is darkened by multiplying it with the scene's own colour, so it goes deep blue, never grey.
+- The subject (the driver) is sharp, bright, in full colour and large in the frame, and runs off the bottom edge. What is behind them is the same photograph, a little out of focus, its brightness and colour kept. The admin's reference for this is a football "Breaking" post: one player, sharp, against a dark blurred crowd.
+- This is done the same way on every photo, in this order: cut the driver out with a clean, hair-level edge; blur the photo's own background with the driver left out of the blur, so no halo forms; put the driver back over it; add film grain over everything.
+- Behind a big word, choose a crop where the background is calm enough for white type. Do not darken a pale background to rescue it; pick another crop or photo.
 - The big word sits behind the driver: the word first, then the driver laid back over it. A head may only touch the feet of the letters, so the word stays readable.
 - Do not use a photo whose frame cuts off the top of the head for a word-behind slide. It cannot be hidden. Ask for another photo.
 - Check every cut edge at 2x before showing it: hair, caps, ears, helmet edges. No pale or dark outline, no chopped strand, no bits of fence or railing left in, no second person half cut. If you cannot produce a clean cutout, say so and use the photo as shot with the word above the head instead.
-- Under type keep any darkening light and local: a gentle gradient over the lowest quarter at most. No band, no solid foot.
+- Do not darken anything under type: no gradient, fall-off or band. Readability comes from where the type sits.
 - Use the largest file there is: at least 3,840px on its long side. If the only file is smaller, say so and how many times it is enlarged.
-- Film grain over the whole frame: blend mode overlay, opacity 0.2.
-- Soft text shadow only where type crosses the photo: `0 1px 14px rgba(0,0,0,0.5)`.
+- Film grain over the whole frame, fine and dense like THE BEEF slide. In HTML: `film-grain.jpg`, blend mode overlay, opacity 0.2. When rendering in code: `tools/results_post.py` makes it (monochrome, mean zero, so it never darkens).
+- No text shadow anywhere.
 - Photo credit, only where the owner is certain: Bricolage 500, 14px, white at 72%, at the very top right (right 28px, top 16px), above the big word. "Photo: Owner" or "Photo: Owner · CC BY 2.0". If the owner is not known, leave it off and tell the admin.
 
 ## Post recipes (px, on a 1080-wide artboard)
 
-**Pole or Winner, 1080 x 1350.** The word in Display at left 56, top 14 to 22. Driver photo below or behind it. Driver's name in Inter Tight 42px at right 56, just under the word. Foot row: race name ("Qatar GP") at left 56, top 1256, Inter Tight 42px. If there is a partner: at right 49, top 1264, "39% pre-session odds on" (22px, number bold) followed by the partner's logo, 31px high.
+**Pole or Winner, 1080 x 1350.** The word in Display at left 56, top 14 to 22. Driver photo below or behind it. Driver's name in Inter Tight 42px at right 56, just under the word. Foot row: race name ("Qatar GP") at left 56, top 1256, Inter Tight 42px. If there is a partner: the Kalshi line at the foot right (see Partner logo and lockup).
 
-**Quote, 1080 x 1350.** Photo full bleed, visible to the bottom edge, a light fall-off behind the quote. Top row: name at left, a small context label at right. Quote at left 56, bottom 56, width 968, Bricolage 600 at 90px, line-height 1.02: first sentence white, second amber. No quotation marks around the words; one large opening mark above the quote, amber, Display, 170px. No partner logo on a quote post.
+**Quote, 1080 x 1350.** Photo full bleed, visible to the bottom edge, with a calm area behind the quote and no fall-off. Top row: name at left, a small context label at right. Quote at left 56, bottom 56, width 968, Bricolage 600 at 90px, line-height 1.02: first sentence white, second amber. No quotation marks around the words; one large opening mark above the quote, amber, Display, 170px. No partner logo on a quote post.
 
 **Odds slide, one driver, 1080 x 1350.** Partner lockup top left. Photo. Full name in Display 80px at left 56, top 980. Three markets in a row at left 56, 392 and 728: label in Display 40px at top 1077, number at 110px at top 1121, a thin bar filled to the number in the partner's colour. "Market Probability" centred at top 1272, 22px.
 
 **Head to head, 1080 x 1350.** Lockup top left. Two-line question in Display 102px at top 164. Two portraits side by side at full height. Under each: surname in Display 48px at top 1002, number at 150px at top 1052. One bar split in two. The two numbers add to 100.
 
 **Announcement story, 1080 x 1920.** GP mark 44px high at left 72, top 258. Headline in Display 112px at top 350, one line, one colour. Intro below it, width 936, 42px, two short paragraphs, the second at 82% white. The photo's subject in a clear band below the intro. From about top 1200: a small label, the address or call to action at 68px, then numbered rows (number amber 24px, text 38px), spaced apart, with no rules between them.
+
+**Session results, top 10, 1080 x 1350.** Approved 4 Dec 2026 (Abu Dhabi FP1). Rendered by `tools/results_post.py` from a JSON file in `posts/`.
+- Photo full bleed, scaled and cropped so the car sits in open track between the big word and the list, with about 30px of clear track above the first row. Pick a photo whose lower third is plain track (no kerbs, no white lines): the list must read with no help.
+- The session in Display ("FP1", "Q", "RACE") at left 56, top 18, sized up to 330px.
+- "Top 10" in Inter Tight 42px at left 56, 14px under the word.
+- Ten rows in two columns of five, column width 456, 56 apart, first row top 1017, row pitch 43. Each row is a tag bar: a white bar 35px high, square corners, the full column width; an amber tile 40px wide at its left with the position in Inter Tight 700, 26px, near-black; the surname in Inter Tight 700, 30px, near-black, 14px after the tile; the time or gap right-aligned 12px inside the bar's right end. The leader shows the lap time, the rest the gap ("+0.254").
+- Other colourways the admin has seen: amber bars with black tiles, light grey bars with amber tiles, white bars with black tiles. White bars with amber tiles is the one chosen.
+- Foot: race name at left 56, top 1256, Inter Tight 42px. With Kalshi: the Kalshi line at the foot right.
+- Check before sending: the photo's average brightness in the top and bottom quarter matches the source (the script prints it).
 
 **Results carousel, 1080 x 1350 each.** One car per slide.
 - Cover: the place in Display 216px (width 85) at left 56, top 34, the driver behind it; under it "24H" in Display 104px with a two-line label beside it ("F1 driver / results", Bricolage 600, 34px); the span of years at the foot right, Bricolage 500, 42px ("2007 ➜ Current").
@@ -131,14 +142,15 @@ Results and records are checked before anything is shown.
 
 ## Partner logo and lockup (Kalshi)
 
-- On a dark post use `Kalshi-Logo_Darkmode-Green.svg`, on near-black, never over a busy or pale part of the photo.
-- Beside the odds line at the foot of a pole or winner post: the logo 106px wide, 31px high.
+- Use `Kalshi-Logo_White.svg` (white, or grey if white is too strong), over a calm part of the photo. Not the green logo (admin, 4 Dec 2026).
+- The Kalshi line at the foot right of a pole, winner or results post: "Verstappen 34% to win on" then the logo, 106px wide, 31px high. Inter Tight 26px, weight 500, only the number in 700. The text's baseline sits on the logo's baseline, which sits on the race name's baseline at the left. The logo's right edge is on the 56px margin. The gap before the logo is 1.4 word spaces.
 - Kalshi | GP lockup (top left of odds slides, at left 56): Kalshi's wordmark, one thin vertical divider, then the GP mark at the wordmark's height. With X as the width of the K's stem: a gap of 2X each side of the divider, the divider running X above and X below the wordmark, and 2X of clear space around the whole lockup.
 
 ## Partner numbers (Kalshi)
 
 - The admin supplies the number, read from Kalshi's market page just before posting. Do not look one up or estimate one.
-- Wording: "Market Probability" under bars; "x% pre-session odds on" or "x% pre-race odds on" beside the logo. Not "Chance".
+- Wording: "Market Probability" under bars; "Driver x% to win on" beside the logo (the admin's wording since 4 Dec 2026; it replaces "x% pre-race odds on"). Not "Chance".
+- Kalshi wording stays on the image. Captions carry no Kalshi copy unless the admin asks.
 - Two sides of one market add to 100. A bar's width is its number.
 
 ## Photo library
@@ -156,6 +168,7 @@ How to use it:
 4. Give the admin the entry's `credit` line and tell them it must go in the caption. If `share_alike` is true, say so: the licence asks that edited versions carry the same licence.
 5. If the post is sponsored (a partner logo is on it), warn the admin before using a library photo of a person: the licence covers the photograph, not the use of someone's likeness in advertising. A photo the admin has cleared is the safer choice.
 6. The library is fan and agency-free photography; it will not have every moment. If nothing fits, say so and ask for a photo.
+7. Before offering a photo, check it: this season's car or kit and sponsors (no old branding); race-weekend context, not a fan zone; sharp, with a flattering angle (front-on or a strong three-quarter, never a side profile of a face); and a plain area where the type will sit. If none passes, show the admin candidates instead of using a weak one.
 
 ## Files
 
@@ -164,8 +177,8 @@ Everything a post needs except the photograph. Load these by address in the HTML
 - This file, always current: https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/CHATGPT.md
 - Film grain: https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/film-grain.jpg
 - GP mark, white: https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/gp-white.png
-- Kalshi logo, for dark posts (the one to use): https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/kalshi/logo/Kalshi-Logo_Darkmode-Green.svg
-- Kalshi logo, other colours: `Kalshi-Logo_White.svg`, `Kalshi-Logo_Black.svg`, `Kalshi-Logo_Lightmode-Green.svg` in https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/kalshi/logo/
+- Kalshi logo (the one to use): https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/kalshi/logo/Kalshi-Logo_White.svg
+- Kalshi logo, other colours: `Kalshi-Logo_Darkmode-Green.svg`, `Kalshi-Logo_Black.svg`, `Kalshi-Logo_Lightmode-Green.svg` in https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/kalshi/logo/
 - Kalshi logo with tagline: `Kalshi-Logo+Tagline_Hor_Darkmode.svg`, `_Lightmode.svg`, `_White.svg`, `_Black.svg` in the same folder
 - Kalshi's own end cards, 4:5, for the last slide of a carousel if asked: https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/kalshi/end-cards/Kalshi_Brand-Asset-01_Darkmode_4x5.png and `Kalshi_Brand-Asset-01_Lightmode_4x5.png`
 - Browse everything: https://github.com/alymamdani3/grandprix-post-system/tree/main/assets
@@ -173,6 +186,9 @@ Everything a post needs except the photograph. Load these by address in the HTML
 These are Kalshi's own brand-kit files. Use them as they are: scale them, never recolour, crop, stretch or add effects.
 
 Photographs are not kept here. The admin supplies them.
+
+- Fonts, ready to render in code: `assets/fonts/` (Archivo italic 900 width 125, Inter Tight 400/500/700, Bricolage Grotesque 500; all SIL Open Font License).
+- Results renderer: `tools/results_post.py posts/<post>.json` writes the normal and Kalshi versions and prints the brightness check. Copy `posts/2026-12-04-abu-dhabi-fp1.json`, change the words, rows, photo file, scale and crop.
 
 ## HTML skeleton
 
@@ -184,8 +200,7 @@ Photographs are not kept here. The admin supplies them.
 <div style="width:1080px;height:1350px;position:relative;overflow:hidden;background:#0A0A0B;color:#fff;font-family:'Bricolage Grotesque',sans-serif">
   <!-- 1 photo -->
   <img src="PHOTO" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-  <!-- 2 a light fall-off over the lowest quarter only, where the labels sit: never a band -->
-  <div style="position:absolute;left:0;right:0;bottom:0;height:360px;background:linear-gradient(180deg,rgba(10,10,11,0) 0,rgba(10,10,11,.5) 55%,rgba(10,10,11,.8) 100%)"></div>
+  <!-- 2 no fall-off, no gradient, no shadow: place type over calm parts of the photo -->
   <!-- 3 grain -->
   <img src="https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/film-grain.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.2">
   <!-- 4 display word -->
@@ -204,7 +219,7 @@ For a story, change the artboard to 1080 x 1920, the margins to 72px, and keep e
 - There is one photograph and it is real. If it came from the library, you gave the credit line.
 - There is one Display line, and no sentence is in capitals.
 - There is one accent colour.
-- The title is one line in one colour. There is no black band under the type, no rule-and-rows block, and the photo's colour is untouched.
+- The title is one line in one colour. There is no black band, no shadow, no gradient and no darkening anywhere, no rule-and-rows block, and the photo's colour and brightness are untouched.
 - The photo is at least 3,840px on its long side, or you said it is not.
 - Every number and quote came from the admin, with a source; every result was checked against the full results table.
 - Every cut edge was checked at 2x: hair, caps, faces. No head is cut off by the frame under a big word, and no head covers more than the feet of the letters.
