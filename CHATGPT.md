@@ -1,6 +1,6 @@
 # GrandPrix post design: instructions for ChatGPT
 
-System version 2.0, 15 Dec 2026. This file is rewritten whenever the design system changes.
+System version 2.1, 15 Dec 2026. This file is rewritten whenever the design system changes.
 
 ## Start here
 
@@ -54,7 +54,7 @@ Each template belongs to one post type. Never use a layout for a type it was not
 | Head to head (two drivers, one market adding to 100) | Head to head recipe below | From earlier versions, not re-approved since v0.8. |
 | Announcement story | Announcement story recipe below | From earlier versions, not re-approved since v0.8. |
 | Results carousel (one driver's or one race's history) | Results carousel recipe below | From earlier versions, not re-approved since v0.8. |
-| Breaking news (one story, one slide) | Breaking news recipe below, `tools/breaking.py` | Approved 15 Dec 2026: six covers in `examples/breaking/`. Never the 10 Dec layout. |
+| Breaking news (one story, one slide) | Breaking news recipe below, `tools/breaking.py` | Approved 15 Dec 2026: six covers in `examples/breaking/`. Use it only for breaking news. Never the 10 Dec layout. |
 | Driver feature, stat, preview, any other carousel or new type | None | No template yet. |
 
 A type with no template gets the brand foundations only: the type faces, the grain, the one amber accent, a full-bleed real photo and no darkening. The layout is new each time:
@@ -65,21 +65,25 @@ A type with no template gets the brand foundations only: the type faces, the gra
 
 When a post does not fit a row, treat it as a new type, not as the nearest template.
 
+### Breaking stays with Breaking
+
+Breaking is one format with its own look, and that look stays there. These are for Breaking covers only: the see-through amber label, the headline in Bricolage 800 over two or three lines, the 42px margin, the three looks (`calm`, `crowd`, `studio`), the plain team-colour background, the enlarged and blurred `crowd` background, any lower exposure behind a headline, and `tools/breaking.py` for making a cover. Do not use any of them on another post, and do not start a new post type from a Breaking cover. Its recipe is under Post recipes. The rules in Never, Photograph treatment and the checklist are for every other post.
+
 ## Never
 
-- **Nothing small in the top corners.** No label top left with a logo top right, on any new post (Aly, 15 Dec 2026: "stop overusing the adding context to top corners, immediate AI slop giveaway"). The headline has the top to itself. A label such as Breaking goes directly under the headline, with the GP mark inside it, so there is no separate logo to place. This overrides any older recipe below that has a top row.
-- **The headline is always as big as it can be** (Aly, 15 Dec 2026: "always max out size of text (within margins) that works with ideal layout"). Break the lines so they come out near the same length, then raise the size until the longest line touches both margins. Stop earlier only if the type would touch a face or hair. Never leave a headline small with empty space beside it.
+- **Nothing small in the top corners.** No label top left with a logo top right, on any new post (Aly, 15 Dec 2026: "stop overusing the adding context to top corners, immediate AI slop giveaway"). The headline has the top to itself. This overrides any older recipe below that has a top row.
+- **The headline is always as big as it can be** (Aly, 15 Dec 2026: "always max out size of text (within margins) that works with ideal layout"). Break the lines so they come out near the same length, then raise the size until the longest line touches both margins. Stop earlier only if the type would touch a face or hair. Never leave a headline small with empty space beside it. Where a recipe gives a size, that size stands, and a set keeps one size on every slide.
 - Never generate a photograph, a person, a car or a background with an image model, and never alter a face. Posts use real photographs: one the admin supplies, or one from the photo library below. If there is neither, ask.
 - Never take a photograph from Getty, a news site, Reddit, X, Instagram or a team's website. Those are copyrighted.
 - Never invent or round a number, and never write a quote from memory. A quote must be verbatim and the admin must name its source.
 - Never redraw, recolour or restyle a partner's logo. Use the partner's own file: Kalshi's are listed under Files below; for any other partner, ask for the file.
-- Never add emoji, exclamation marks, drop shadows of any kind, outlines on type, gradients as decoration, rounded cards, badges or stickers. (The one exception is the GP Breaking label, which the tool draws.)
+- Never add emoji, exclamation marks, drop shadows of any kind, outlines on type, gradients as decoration, rounded cards, badges or stickers.
 - Never set a whole sentence in capitals.
-- Never set a title over two lines in two colours. A title is one line in one colour; a Breaking headline is two or three lines, still one colour. (A quote's second sentence in amber is not a title and stays.)
+- Never set a title over two lines in two colours. A title is one line in one colour. (A quote's second sentence in amber is not a title and stays.)
 - Never darken any part of the photo to make type readable: no text shadow, gradient, fall-off, fade into the ground, vignette, scrim, blur or toning-down. The admin has rejected every one of these. If type does not read, change the crop, move the type, or pick another photo. The photo's brightness in the post must match the source.
 - Never push the photo down to leave near-black ground above or below it. The photo runs to every edge.
 - Never build a block of facts out of rules and rows: no hairline with a small table of lines under it.
-- Never take the colour out of a photo or its background, never turn a pale sky down to grey, and never swap a background for a flat colour. (The one exception is Breaking's `studio` look, which puts the person on the team's deep colour.)
+- Never take the colour out of a photo or its background, never turn a pale sky down to grey, and never swap a background for a flat colour.
 - Never lay a person cut from one photo over a different photo. One photograph per slide. The one exception is the stacked-bands group slide, where each driver's head breaks into the band above.
 - Never show only a car on a slide about a driver when a photo of the driver exists.
 - Never give one slide of a set a fact the others do not carry (another year's result, say). Every slide has the same kinds of facts in the same order.
@@ -130,6 +134,8 @@ When you hand the post back, say "Fonts checked: Bricolage" and the width you me
 
 ## Photograph treatment
 
+- Choose the photo before the layout. Put the candidates side by side (about ten when there are that many; `python tools/breaking.py --sheet sheet.jpg *.jpg` does it for any post) and take the best one. Do not rescue a weak photo with treatment. Never one the page has already used.
+- The background is one thing from top to bottom: the same sharpness or softness and the same grain everywhere behind the person, with no seam where a treated part starts. This never means darkening it.
 - Full bleed, square corners, no frame.
 - The subject (the driver) is sharp, bright, in full colour and large in the frame, and runs off the bottom edge. What is behind them is the same photograph, a little out of focus, its brightness and colour kept. The admin's reference for this is a football "Breaking" post: one player, sharp, against a dark blurred crowd.
 - This is done the same way on every photo, in this order: cut the driver out with a clean, hair-level edge; blur the photo's own background with the driver left out of the blur, so no halo forms; put the driver back over it; add film grain over everything.
@@ -151,7 +157,7 @@ When you hand the post back, say "Fonts checked: Bricolage" and the width you me
 
 One story, one slide. One real photo, a big white headline at the top, the amber GP Breaking label under it, nothing else. Aly picked six covers as the standard on 15 Dec 2026 and everything below comes from them. They are in `examples/breaking/`, one small file each: start from the one nearest to your story. (Their photographs are not included; the address of each is in the file where it is known.)
 
-Where this recipe differs from the general rules in this file, this recipe wins for Breaking covers: the 42px margin, the photo sizes and sources, the light blur and slightly lower exposure behind the headline, the studio colour, the label.
+Where this recipe differs from the general rules in this file, this recipe wins, for Breaking covers and nothing else: the 42px margin, the headline over two or three lines (one colour), the photo sizes and sources, the light blur and slightly lower exposure behind the headline, the studio colour, the label.
 
 **1. Choose the look from the photo.** There are three. The person is always sharp; what is behind them is one even background, with the same grain from top to bottom.
 
@@ -345,7 +351,8 @@ For a story, change the artboard to 1080 x 1920, the margins to 72px, and keep e
 - There is one Display line, and no sentence is in capitals.
 - Every sentence is in Bricolage Grotesque, and you measured it (878 to 890px, see Load the fonts before you design).
 - There is one accent colour.
-- The title is one line in one colour (Breaking covers: two or three lines, one colour), and it is as big as the margins allow. There is no black band, no shadow, no gradient and no darkening anywhere (the Breaking label and its ground come from the template), no rule-and-rows block, and the photo's colour and brightness are untouched.
+- (Breaking covers: every check the tool prints says PASS, and you looked at the full-size PNG. Skip the next line.)
+- The title is one line in one colour, at its recipe's size or as big as the margins allow. There is no black band, no shadow, no gradient and no darkening anywhere, no rule-and-rows block, and the photo's colour and brightness are untouched.
 - The photo is at least 3,840px on its long side, or you said it is not.
 - Every number and quote came from the admin, with a source; every result was checked against the full results table.
 - Every cut edge was checked at 2x: hair, caps, faces. No head is cut off by the frame under a big word, and no head covers more than the feet of the letters.
