@@ -1,0 +1,15 @@
+{
+ "headline": "Kimi~Antonelli is the 2026 world champion",
+ "photo": "photos/antonelli.jpg",
+ "cutout": "cutouts/antonelli.png",
+ "look": "calm",
+ "head": [
+  1600,
+  110,
+  2300,
+  800
+ ],
+ "head_x": 660,
+ "source": "https://www.skysports.com/f1/news/13620685/abu-dhabi-gp-max-verstappen-wins-thrilling-2026-formula-1-season-finale-from-oscar-piastri-and-kimi-antonelli",
+ "photo_source": "https://media.formula1.com/image/upload/c_lfill,w_3840/q_auto:best/f_jpg/v1740000001/trackside-images/2026/F1_Grand_Prix_of_Abu_Dhabi/2308540925.webp"
+}

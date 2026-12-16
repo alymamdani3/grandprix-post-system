@@ -1,0 +1,22 @@
+{
+ "headline": "Wheatley confirmed as Aston~Martin team principal",
+ "photo": "photos/wheatley.jpg",
+ "cutout": "cutouts/wheatley.png",
+ "lines": [
+  "Wheatley confirmed",
+  "as Aston Martin team",
+  "principal"
+ ],
+ "look": "studio",
+ "colour": "#036E5B",
+ "head": [
+  790,
+  18,
+  1450,
+  595
+ ],
+ "head_x": 668,
+ "source": "https://www.astonmartinf1.com/en-GB/news/announcement/aston-martin-aramco-welcomes-jonathan-wheatley-as-team-principal",
+ "photo_source": "Aly cleared it; not recorded",
+ "head_down": -9
+}

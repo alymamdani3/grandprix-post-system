@@ -1,0 +1,15 @@
+{
+ "headline": "Norris to stay with McLaren in 2027",
+ "photo": "photos/norris.jpg",
+ "cutout": "cutouts/norris.png",
+ "look": "calm",
+ "head": [
+  1514,
+  67,
+  2410,
+  1235
+ ],
+ "head_x": 725,
+ "source": "https://www.planetf1.com/news/f1-2027-driver-line-up-confirmed-grid",
+ "photo_source": "https://media.formula1.com/image/upload/c_lfill,w_3840/q_auto:best/f_jpg/v1740000001/trackside-images/2026/F1_Grand_Prix_of_Abu_Dhabi___Previews/2308045678.webp"
+}

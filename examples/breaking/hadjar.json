@@ -1,0 +1,20 @@
+{
+ "headline": "Red~Bull extend Hadjar's contract for 2027",
+ "photo": "photos/hadjar.jpg",
+ "cutout": "cutouts/hadjar.png",
+ "look": "studio",
+ "colour": "#1B3A78",
+ "hard_edge": true,
+ "head": [
+  335,
+  103,
+  610,
+  405
+ ],
+ "head_x": 765,
+ "head_height": 440,
+ "drop": 24,
+ "source": "https://racer.com/2026/09/23/red-bull-retains-hadjar-alongside-verstappen-for-2027",
+ "head_down": -12,
+ "photo_source": "not recorded"
+}

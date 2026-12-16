@@ -1,6 +1,6 @@
 # GrandPrix post design: instructions for ChatGPT
 
-System version 1.1, 4 Dec 2026. This file is rewritten whenever the design system changes.
+System version 2.0, 15 Dec 2026. This file is rewritten whenever the design system changes.
 
 ## Start here
 
@@ -19,7 +19,8 @@ If this file has just been uploaded or pasted into the chat, with or without a m
    > 5. Story announcement
    > 6. Results carousel (drivers and how they finished)
    > 7. Session results (top 10 from practice, qualifying or the race)
-   > 8. Something else
+   > 8. Breaking news
+   > 9. Something else
    >
    > Send me the type, the exact words, and the photo.
 
@@ -53,7 +54,8 @@ Each template belongs to one post type. Never use a layout for a type it was not
 | Head to head (two drivers, one market adding to 100) | Head to head recipe below | From earlier versions, not re-approved since v0.8. |
 | Announcement story | Announcement story recipe below | From earlier versions, not re-approved since v0.8. |
 | Results carousel (one driver's or one race's history) | Results carousel recipe below | From earlier versions, not re-approved since v0.8. |
-| Driver feature, stat, news, preview, any other carousel or new type | None | No template yet. |
+| Breaking news (one story, one slide) | Breaking news recipe below, `tools/breaking.py` | Approved 15 Dec 2026: six covers in `examples/breaking/`. Never the 10 Dec layout. |
+| Driver feature, stat, preview, any other carousel or new type | None | No template yet. |
 
 A type with no template gets the brand foundations only: the type faces, the grain, the one amber accent, a full-bleed real photo and no darkening. The layout is new each time:
 
@@ -65,20 +67,26 @@ When a post does not fit a row, treat it as a new type, not as the nearest templ
 
 ## Never
 
+- **Nothing small in the top corners.** No label top left with a logo top right, on any new post (Aly, 15 Dec 2026: "stop overusing the adding context to top corners, immediate AI slop giveaway"). The headline has the top to itself. A label such as Breaking goes directly under the headline, with the GP mark inside it, so there is no separate logo to place. This overrides any older recipe below that has a top row.
+- **The headline is always as big as it can be** (Aly, 15 Dec 2026: "always max out size of text (within margins) that works with ideal layout"). Break the lines so they come out near the same length, then raise the size until the longest line touches both margins. Stop earlier only if the type would touch a face or hair. Never leave a headline small with empty space beside it.
 - Never generate a photograph, a person, a car or a background with an image model, and never alter a face. Posts use real photographs: one the admin supplies, or one from the photo library below. If there is neither, ask.
 - Never take a photograph from Getty, a news site, Reddit, X, Instagram or a team's website. Those are copyrighted.
 - Never invent or round a number, and never write a quote from memory. A quote must be verbatim and the admin must name its source.
 - Never redraw, recolour or restyle a partner's logo. Use the partner's own file: Kalshi's are listed under Files below; for any other partner, ask for the file.
-- Never add emoji, exclamation marks, drop shadows of any kind, outlines on type, gradients as decoration, rounded cards, badges or stickers.
+- Never add emoji, exclamation marks, drop shadows of any kind, outlines on type, gradients as decoration, rounded cards, badges or stickers. (The one exception is the GP Breaking label, which the tool draws.)
 - Never set a whole sentence in capitals.
-- Never set a title over two lines in two colours. A title is one line in one colour. (A quote's second sentence in amber is not a title and stays.)
+- Never set a title over two lines in two colours. A title is one line in one colour; a Breaking headline is two or three lines, still one colour. (A quote's second sentence in amber is not a title and stays.)
 - Never darken any part of the photo to make type readable: no text shadow, gradient, fall-off, fade into the ground, vignette, scrim, blur or toning-down. The admin has rejected every one of these. If type does not read, change the crop, move the type, or pick another photo. The photo's brightness in the post must match the source.
 - Never push the photo down to leave near-black ground above or below it. The photo runs to every edge.
 - Never build a block of facts out of rules and rows: no hairline with a small table of lines under it.
-- Never take the colour out of a photo or its background, never turn a pale sky down to grey, and never swap a background for a flat colour.
+- Never take the colour out of a photo or its background, never turn a pale sky down to grey, and never swap a background for a flat colour. (The one exception is Breaking's `studio` look, which puts the person on the team's deep colour.)
 - Never lay a person cut from one photo over a different photo. One photograph per slide. The one exception is the stacked-bands group slide, where each driver's head breaks into the band above.
 - Never show only a car on a slide about a driver when a photo of the driver exists.
 - Never give one slide of a set a fact the others do not carry (another year's result, say). Every slide has the same kinds of facts in the same order.
+- Never use the same photograph twice in a carousel, and never put two frames from the same shoot on neighbouring slides. Each slide gets its own photo with the person clearly in frame (face visible, not a shoulder in the dark). Lay the whole set side by side and check before showing it.
+- Never mark emphasis inside a passage by colour alone, and never with a brush or highlighter stroke. Use a solid amber `#FFB627` block behind the words, square edges, each line its own block, with black `#0A0A0B` type on it. One or two per slide, on light and dark photos alike.
+- Never put long text on a plain white or paper panel. Set it on the photo, only where the photo is calm (plain wall, floor, dark background), and never over a face, hands, or what the photo is about. If the calm area is too small, split the text over more slides.
+- Never set body text under 36px or labels under 26px on a 1080px slide, and never show a screenshot of a post on X under 900px wide. If the words don't fit, use more slides.
 - Never print a photo credit you are not sure of.
 - Never reuse a template for another post type, or fall back on the last approved layout. See Post type → template.
 
@@ -104,9 +112,21 @@ A real photograph, full bleed to every edge. One big word in a heavy italic at t
 
 - **Display:** Archivo, italic, weight 900, width 125 (`font-variation-settings: 'wdth' 125`), uppercase, letter-spacing -0.02em, line-height 1. One word or one short line per post, sized to run close to margin to margin. Reference sizes at 1080 wide: POLE 281px, WINNER 181px, THE BEEF 154px, GRANDPRIX 112px, a driver's full name 80px.
 - **Numbers:** Archivo, upright, weight 800, width 125. 110px for three in a row, 150px for two.
-- **Sentences:** Bricolage Grotesque, weight 500 or 600, sentence case, letter-spacing -0.03em. Quote 90px. Story intro 42 to 46px. List row 38px. Small label 24 to 26px.
-- **Partner labels only:** Inter Tight, 42px weight 400 for a driver's name and the race name, 22px weight 500 beside a partner logo. Do not use Inter Tight for editorial sentences.
+- **Sentences: Bricolage Grotesque. This is the main text font.** Every line that reads as a sentence or phrase is set in it: quotes, intros, story text, captions, list rows, small labels. Weight 600 for quotes and lead lines, 500 for everything else. Sentence case, letter-spacing -0.03em. Quote 90px. Story text 42 to 46px. List row 38px. Small label 26px. If you are unsure which font a line takes, it takes this one.
+- **Partner labels only:** Inter Tight, 42px weight 400 for a driver's name and the race name, 22px weight 500 beside a partner logo (pole, winner, odds and results posts only), and the rows of a results post where its recipe says so. Never for a sentence.
 - The name in Display is one word: GRANDPRIX.
+
+### Load the fonts before you design
+
+A font that fails to load is swapped for Arial, Helvetica or DejaVu without any warning, and the post is then wrong. So on every post:
+
+1. **HTML.** Read `assets/fonts/fonts.css` and paste all of it inside the `<style>` tag of the skeleton, by code, not by hand. It holds every font inside itself and needs no internet. It is in the zip, and at https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/fonts/fonts.css. The Google Fonts link in the skeleton only works where there is internet, which your own workspace usually does not have, so never rely on it when you render an image yourself.
+2. **Python or any drawing code.** Open the file by its path, never by the font's name: `assets/fonts/bricolage-600.ttf` for quotes and lead lines, `assets/fonts/bricolage-500.ttf` for other sentences, `assets/fonts/bricolage-700.ttf` for the big win price.
+3. **Canva or Figma.** Choose "Bricolage Grotesque". If it is not in the list, the admin uploads `bricolage-500.ttf` and `bricolage-600.ttf`.
+4. **Prove it.** Measure the words "Wheatley confirmed" at 100px, weight 600, no letter-spacing. Bricolage comes out between 878 and 890px. Any other width means a stand-in font is showing: fix it before you show the post.
+5. **If you cannot get the font files,** say so and ask the admin for the zip. Do not show a post in another font, and do not pick one that looks close.
+
+When you hand the post back, say "Fonts checked: Bricolage" and the width you measured.
 
 ## Photograph treatment
 
@@ -127,7 +147,72 @@ A real photograph, full bleed to every edge. One big word in a heavy italic at t
 
 **Pole or Winner, 1080 x 1350.** The word in Display at left 56, top 14 to 22. Driver photo below or behind it. Driver's name in Inter Tight 42px at right 56, just under the word. Foot row: race name ("Qatar GP") at left 56, top 1256, Inter Tight 42px. If there is a partner: the Kalshi line at the foot right (see Partner logo and lockup).
 
-**Quote, 1080 x 1350.** Photo full bleed, visible to the bottom edge, with a calm area behind the quote and no fall-off. Top row: name at left, a small context label at right. Quote at left 56, bottom 56, width 968, Bricolage 600 at 90px, line-height 1.02: first sentence white, second amber. No quotation marks around the words; one large opening mark above the quote, amber, Display, 170px. No partner logo on a quote post.
+### Breaking news, 1080 x 1350
+
+One story, one slide. One real photo, a big white headline at the top, the amber GP Breaking label under it, nothing else. Aly picked six covers as the standard on 15 Dec 2026 and everything below comes from them. They are in `examples/breaking/`, one small file each: start from the one nearest to your story. (Their photographs are not included; the address of each is in the file where it is known.)
+
+Where this recipe differs from the general rules in this file, this recipe wins for Breaking covers: the 42px margin, the photo sizes and sources, the light blur and slightly lower exposure behind the headline, the studio colour, the label.
+
+**1. Choose the look from the photo.** There are three. The person is always sharp; what is behind them is one even background, with the same grain from top to bottom.
+
+| Look | Use it when | What you see | The six |
+|---|---|---|---|
+| `calm` | There is a plain dark wall, sky or flag above the head. First choice. | The whole photo, hardly touched | Norris, Antonelli, Verstappen |
+| `crowd` | There are people, a building or a busy scene behind, or little room above the head | The photo's own background, enlarged to fill the frame, lightly blurred | Hamilton and Leclerc |
+| `studio` | A strong portrait or helmet shot whose background is dull, messy or too small | The person on the team's deep colour, lit from the right like a photo studio | Wheatley, Hadjar |
+
+**2. Find the photo.** The photo makes the cover. Put at least ten side by side and pick the best; do not rescue a weak one.
+- The face is sharp, large and lit, with a feeling that fits the story. The whole head and the chest are in the picture. Both people, if the story is about two.
+- This season's kit. Never a photo the page has used before. 3,000px wide or more if it exists; under 1,500px looks soft. The photos used in `examples/breaking/` are taken; ask the admin if you are not sure about another.
+- A dark or mid-toned background. White type needs it. If the photo is pale, look for a darker one first.
+- Look on formula1.com race articles (the image address takes `w_3840`), the team's media pages, and the photographer's own posts. On formula1.com, each photo's address is in the article's page source, under `trackside-images/` or `fom-website/`; change its size part to `c_lfill,w_3840/q_auto:best/f_jpg`. The admin clears the rights before posting. Real photos only, never generated ones.
+- `python tools/breaking.py --sheet sheet.jpg *.jpg` puts the candidates side by side with their sizes.
+
+**3. Write the headline.** The whole story in one short sentence, about 35 to 50 characters: who, what, until when. Sentence case, no full stop, no "Breaking:" (the label says it). It must be true: the team's own announcement, or two named outlets. "Confirmed" only when the team has said so.
+
+**4. Make it.** Write one small file and run one command. The tool sets the type, breaks the lines, places the label and the person, and checks the result.
+
+```json
+{"headline": "Norris to stay with McLaren in 2027", "look": "calm", "photo": "norris.jpg", "head": [1514, 67, 2410, 1235], "source": "where the story comes from"}
+```
+
+```
+python tools/breaking.py --ruler norris.jpg ruler.jpg
+python tools/breaking.py norris.json out
+```
+
+- `head` is the box round the head in the photo's own pixels: top of the hair, cap or helmet to the chin, ear to ear. Leave out a headset's ear cups and a ponytail. Within 20px is close enough. For two people, one box round both heads. The first command draws numbered lines on the photo so you can read it off.
+- `calm` needs no cut-out. `crowd` and `studio` need `cutout`: the same photo, same pixel size, with its background removed, as a PNG. The tool makes it if `rembg` is installed. If not, remove the background in Canva or Photoshop.
+- `studio` also needs `colour`, the team's deep colour, never its bright one: Aston Martin #036E5B, Red Bull #1B3A78. Add `"hard_edge": true` for a cap, a helmet or a headset.
+  Other teams: Alpine #0A4A86, Audi #4A1216, Cadillac #23272E, Ferrari #8E0F17, Haas #33373D, McLaren #9C4300, Mercedes #0B4F4D, Racing Bulls #22449C, Williams #0B2F86. These are tested for legibility; only the first two are on an approved cover. The tool lights the colour from the right, so it comes out brighter than the code.
+- `~` keeps two words together: `Red~Bull`.
+
+**5. Look at it.** Every check must say PASS. A NOTE is not a fault: it tells you the zoom and the place it used, and why the person sits lower or further to the side than you asked. Then look at the full-size PNG yourself: hair, ears, cap, hands, anything the person holds, and the background beside the head.
+
+**If something looks off**
+
+| What you see | Change |
+|---|---|
+| The headline and label feel high, with empty space under them | `"drop": 24` moves both down (asked for on Verstappen and Hadjar) |
+| The head is too near the label, or too far from it | `"head_down": 40`; a minus number lifts the person |
+| The person is too big or small | `"zoom"` for calm (start from the number in the NOTE), `"head_height"` for studio (560 for a face, 440 for a helmet) |
+| The person is too far left or right | `"head_x"`: 660 to 750 for one person, 540 for two |
+| A line breaks in the wrong place | `"lines": ["Wheatley confirmed", "as Aston Martin team", "principal"]` |
+| The cut-out loses a trophy or a hand, or a ragged edge shows | Use `calm`, or another photo |
+| The headline fails "reads against the photo" | Another photo. If there is no other: `"text": "ink"` gives dark type and a solid amber label |
+
+**In ChatGPT.** Ask the admin for the headline, the photo, the team and the source. If the admin has already given them, start at once. For this post the tool's own font check is enough. Run the two commands in your Python tool (`numpy`, `Pillow` and `scipy` are enough for `calm`). Keep `tools/` and `assets/` side by side, as they are in the zip. If you cannot make a cut-out, ask the admin to remove the background in Canva and upload that PNG at the photo's own size, or use a photo that works as `calm`. Show the finished PNG, the check list the tool printed, and which photo you used.
+
+**What never changes.** The tool holds these; they are here so you can check them.
+- Frame 1080 x 1350, exported at 2160 x 2700. Headline: Bricolage Grotesque 800, white, letter-spacing -0.01em, 42px from the left and right edges, as big as fits, 130px at most. At 130px a short line does not reach the right edge, and that is fine.
+- Two or three lines, whichever looks better: a third only when it makes the type clearly bigger. Three lines: line-height 0.9, 76px from the top. Two: line-height 1.0, 106px from the top.
+- The label: see-through amber #FFB627, 393 x 70, or as wide as the last line when that is 360 to 480px. It sits 64 to 73px under the last line, on the same left edge. The GP mark is cut out of the block, so the photo shows through. GP and BREAKING are the same height, on the same line.
+- 52px of clear space round the label. No hair, cap, helmet or hand inside it.
+- Never: a glow, a dark panel, a gradient or a shadow under the type; a red or white label; a logo, date, name or source anywhere on the cover. The source goes in the caption.
+
+### Other posts
+
+**Quote, 1080 x 1350.** Photo full bleed, visible to the bottom edge, with a calm area behind the quote and no fall-off. Nothing in the top corners. The speaker's name sits under the quote at left 56, top 1256, Bricolage 500 at 42px; leave out any context label unless the admin asks for one. Quote at left 56, bottom 150, width 968, Bricolage 600 at 90px, line-height 1.02: first sentence white, second amber. No quotation marks around the words; the one exception is a single large opening mark (“), amber, Display, 170px, at left 56, sitting directly above the first line of the quote and moving with it. No partner logo on a quote post.
 
 **Odds slide, one driver, 1080 x 1350.** Updated 4 Dec 2026 (Abu Dhabi preview). Partner lockup top left (top 60). The type block sits in the top third, over the photo's own calm, softened background: full name in Display 76px at left 56, top 150; two markets at left 56 and 568 (or three at 56, 392, 728): label in Display 40px at top 250, number at 110px at top 296, a thin bar filled to the number in the partner's colour at top 410 (456 wide for two, 296 for three); "Market Probability" centred at top 444, 22px. The driver below, the top of his head at y 505, running off the bottom edge. Choose a photo with calm background above the head; if there is none, pick another photo (never darken). The older version with the type at the foot needed a dark gradient and is retired.
 
@@ -223,7 +308,8 @@ These are Kalshi's own brand-kit files. Use them as they are: scale them, never 
 
 Photographs are not kept here. The admin supplies them.
 
-- Fonts, ready to render in code: `assets/fonts/` (Archivo italic 900 width 125, Inter Tight 400/500/700, Bricolage Grotesque 500; all SIL Open Font License).
+- Fonts, all in `assets/fonts/` (SIL Open Font License): `fonts.css` (every font, embedded, for HTML), `bricolage-500.ttf`, `bricolage-600.ttf`, `bricolage-700.ttf`, `bricolage-800.ttf`, `archivo-italic-900-wdth125.ttf`, `archivo-800-wdth125.ttf` (numbers), `intertight-400.ttf`, `intertight-500.ttf`, `intertight-700.ttf`. Each is at https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/fonts/ followed by its file name.
+- Breaking cover: `tools/breaking.py` (makes the whole cover; it uses `tools/breaking_photo.py` and the fonts in `assets/fonts/`), `examples/breaking/` (the six approved covers as files to copy), `assets/breaking/gp-breaking-label.svg` (the label), `assets/gp-mark.svg` (the GP mark as a vector)
 - Results renderer: `tools/results_post.py posts/<post>.json` writes the normal and Kalshi versions and prints the brightness check. Copy `posts/2026-12-04-abu-dhabi-fp1.json`, change the words, rows, photo file, scale and crop.
 
 ## HTML skeleton
@@ -232,8 +318,9 @@ Photographs are not kept here. The admin supplies them.
 <!doctype html>
 <meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,125,800;1,125,900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Inter+Tight:wght@400;500;700&display=swap">
+<style>/* paste all of assets/fonts/fonts.css here */</style>
 <body style="margin:0">
-<div style="width:1080px;height:1350px;position:relative;overflow:hidden;background:#0A0A0B;color:#fff;font-family:'Bricolage Grotesque',sans-serif">
+<div style="width:1080px;height:1350px;position:relative;overflow:hidden;background:#0A0A0B;color:#fff;font-family:'Bricolage Grotesque';font-weight:500;letter-spacing:-.03em">
   <!-- 1 photo -->
   <img src="PHOTO" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
   <!-- 2 no fall-off, no gradient, no shadow: place type over calm parts of the photo -->
@@ -241,7 +328,9 @@ Photographs are not kept here. The admin supplies them.
   <img src="https://raw.githubusercontent.com/alymamdani3/grandprix-post-system/main/assets/film-grain.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.2">
   <!-- 4 display word -->
   <div style="position:absolute;left:56px;top:22px;font-family:'Archivo',sans-serif;font-style:italic;font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;font-size:181px;line-height:1;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap">Winner</div>
-  <!-- 5 labels -->
+  <!-- 5 sentence: Bricolage Grotesque, the main text font. Delete this block if the post has no sentence -->
+  <div style="position:absolute;left:56px;bottom:150px;width:968px;font-family:'Bricolage Grotesque';font-weight:600;font-size:90px;line-height:1.02;letter-spacing:-.03em">A sentence goes here.</div>
+  <!-- 6 labels -->
   <div style="position:absolute;right:56px;top:190px;font-family:'Inter Tight',sans-serif;font-size:42px;letter-spacing:-.03em">Driver Name</div>
   <div style="position:absolute;left:56px;top:1256px;font-family:'Inter Tight',sans-serif;font-size:42px;letter-spacing:-.03em">Qatar GP</div>
 </div>
@@ -254,8 +343,9 @@ For a story, change the artboard to 1080 x 1920, the margins to 72px, and keep e
 - The size is exact, and nothing sits inside the margins or the story's clear zones.
 - There is one photograph per slide (one per band on a stacked slide) and it is real. If it came from the library, you gave the credit line.
 - There is one Display line, and no sentence is in capitals.
+- Every sentence is in Bricolage Grotesque, and you measured it (878 to 890px, see Load the fonts before you design).
 - There is one accent colour.
-- The title is one line in one colour. There is no black band, no shadow, no gradient and no darkening anywhere, no rule-and-rows block, and the photo's colour and brightness are untouched.
+- The title is one line in one colour (Breaking covers: two or three lines, one colour), and it is as big as the margins allow. There is no black band, no shadow, no gradient and no darkening anywhere (the Breaking label and its ground come from the template), no rule-and-rows block, and the photo's colour and brightness are untouched.
 - The photo is at least 3,840px on its long side, or you said it is not.
 - Every number and quote came from the admin, with a source; every result was checked against the full results table.
 - Every cut edge was checked at 2x: hair, caps, faces. No head is cut off by the frame under a big word, and no head covers more than the feet of the letters.
